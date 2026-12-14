@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Obuv</AssemblyName>
+    <ApplicationIcon>../Приложение/assets/Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFramework.SqlServer" Version="6.5.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <EmbeddedResource Include="Obuv.edmx" LogicalName="Obuv.edmx" />
+    <Using Include="System.IO" />
+    <Content Include="../Приложение/assets/**/*" Link="assets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(CopyObuvData)' != 'false'" />
+  </ItemGroup>
+</Project>

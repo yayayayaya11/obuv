@@ -1,0 +1,170 @@
+<Window x:Class="Obuv.ProductEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource WindowStyle}" Width="1060" Height="750" MinWidth="1000" MinHeight="620"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResize">
+    <Grid x:Name="EditorRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Padding="26,20" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <TextBlock x:Name="Profile" FontWeight="Bold" TextAlignment="Right"/>
+                    <TextBlock Text="Администратор" TextAlignment="Right" Style="{StaticResource QuietText}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="{StaticResource Lime}" CornerRadius="3" Width="6" Height="43" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="Heading" Style="{StaticResource PageTitle}" FontSize="36"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <!-- Три раздела формы — сведения о товаре, цена и остатки, фотография. -->
+            <Grid Margin="25,18,24,17">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width=".90*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Surface}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="О товаре" Style="{StaticResource SectionTitle}"/>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="ProductIdGroup" Width="61" Margin="0,0,10,0">
+                                <TextBlock Text="ID" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="IdField" IsReadOnly="True" AutomationProperties.Name="ID товара"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Артикул" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="ArticleField" AutomationProperties.Name="Артикул"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Наименование товара" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="NameField" Margin="0,0,0,9" AutomationProperties.Name="Наименование товара"/>
+                        <TextBlock Text="Категория" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="CategoryField" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,9"
+                                  AutomationProperties.Name="Категория товара"/>
+                        <TextBlock Text="Производитель" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="MakerField" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,9" AutomationProperties.Name="Производитель"/>
+                        <TextBlock Text="Поставщик" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="SupplierField" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,9" AutomationProperties.Name="Поставщик"/>
+                        <TextBlock Text="Описание товара" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="DescriptionField" TextWrapping="Wrap" AcceptsReturn="True" Height="79"
+                                 VerticalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Описание товара"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Surface}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Цена и остатки" Style="{StaticResource SectionTitle}"/>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="9"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Цена, ₽" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="PriceField" AutomationProperties.Name="Цена в рублях"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Скидка, %" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DiscountField" AutomationProperties.Name="Действующая скидка в процентах"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Единица измерения" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="UnitField" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,9"
+                                  AutomationProperties.Name="Единица измерения"/>
+                        <TextBlock Text="Размерный ряд" Style="{StaticResource FieldLabel}"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="9"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="От" Style="{StaticResource QuietText}"/>
+                                <TextBox x:Name="MinField" AutomationProperties.Name="Размерный ряд от"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="До" Style="{StaticResource QuietText}"/>
+                                <TextBox x:Name="MaxField" AutomationProperties.Name="Размерный ряд до"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Background="White" CornerRadius="8" Padding="9,7" Margin="0,0,0,8">
+                            <TextBlock x:Name="StockTotal" FontWeight="Bold" TextWrapping="Wrap"/>
+                        </Border>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="1.25*"/>
+                                <ColumnDefinition Width="41"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Размер" Style="{StaticResource QuietText}"/>
+                            <TextBlock Grid.Column="1" Text="Количество" Style="{StaticResource QuietText}"/>
+                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="128">
+                            <!-- Отдельная строка остатка для каждого размера. -->
+                            <ItemsControl x:Name="StockItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="1.25*"/>
+                                                <ColumnDefinition Width="41"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding Size, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"
+                                                     AutomationProperties.Name="Размер"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"
+                                                     AutomationProperties.Name="Количество по размеру"/>
+                                            <Button Grid.Column="2" Content="×" Padding="0" MinHeight="36" Click="RemoveStock_Click"
+                                                    AutomationProperties.Name="Удалить размер" ToolTip="Удалить размер"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <Button Content="Добавить размер" HorizontalAlignment="Left" Margin="0,7,0,0" Click="AddStock_Click"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Style="{StaticResource Surface}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Фото товара" Style="{StaticResource SectionTitle}"/>
+                        <Border Background="White" CornerRadius="12" Padding="12" Height="181">
+                            <Image x:Name="Photo" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                        <Grid Margin="0,12,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Content="Выбрать…" Click="ChoosePhoto_Click" Padding="8,6" AutomationProperties.Name="Выбрать фото"/>
+                            <Button Grid.Column="2" Content="Убрать" Click="ClearPhoto_Click" Padding="8,6" AutomationProperties.Name="Убрать фото"/>
+                        </Grid>
+                        <TextBlock Text="До 300 × 200 пикселей" Style="{StaticResource QuietText}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="2" Padding="25,11" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="White">
+            <DockPanel>
+                <Button Content="Назад" HorizontalAlignment="Left" Click="Back_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="DeleteButton" Content="Удалить товар" Margin="0,0,9,0"
+                            Style="{StaticResource DangerButton}" Click="Delete_Click"/>
+                    <Button x:Name="SaveButton" Content="Сохранить товар" Style="{StaticResource Primary}" Click="Save_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

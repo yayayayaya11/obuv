@@ -1,0 +1,775 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="Obuv.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self">
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="role_id" Type="int" Nullable="false" />
+          <Property Name="full_name" Type="nvarchar" Nullable="false" MaxLength="300" />
+          <Property Name="login" Type="nvarchar" Nullable="false" MaxLength="320" />
+          <Property Name="password_salt" Type="char" Nullable="false" MaxLength="32" />
+          <Property Name="password_hash" Type="char" Nullable="false" MaxLength="64" />
+        </EntityType>
+        <EntityType Name="suppliers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="manufacturers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="units">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="article" Type="nvarchar" Nullable="false" MaxLength="60" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="180" />
+          <Property Name="category_id" Type="int" Nullable="false" />
+          <Property Name="manufacturer_id" Type="int" Nullable="false" />
+          <Property Name="supplier_id" Type="int" Nullable="false" />
+          <Property Name="unit_id" Type="int" Nullable="false" />
+          <Property Name="price_kopecks" Type="bigint" Nullable="false" />
+          <Property Name="discount" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" Nullable="false" MaxLength="Max" />
+          <Property Name="photo_path" Type="nvarchar" Nullable="true" MaxLength="400" />
+          <Property Name="size_min" Type="int" Nullable="false" />
+          <Property Name="size_max" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="product_stock">
+          <Key>
+            <PropertyRef Name="product_id" />
+            <PropertyRef Name="shoe_size" />
+          </Key>
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="shoe_size" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="pickup_points">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="address" Type="nvarchar" Nullable="false" MaxLength="400" />
+        </EntityType>
+        <EntityType Name="order_statuses">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" Nullable="false" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="ordered_on" Type="date" Nullable="true" />
+          <Property Name="delivery_on" Type="date" Nullable="false" />
+          <Property Name="pickup_point_id" Type="int" Nullable="false" />
+          <Property Name="customer_id" Type="int" Nullable="false" />
+          <Property Name="pickup_code" Type="nvarchar" Nullable="false" MaxLength="20" />
+          <Property Name="status_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="order_items">
+          <Key>
+            <PropertyRef Name="order_id" />
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_users_role_id">
+          <End Role="Principal" Type="Obuv.Store.roles" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_category_id">
+          <End Role="Principal" Type="Obuv.Store.categories" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_manufacturer_id">
+          <End Role="Principal" Type="Obuv.Store.manufacturers" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_supplier_id">
+          <End Role="Principal" Type="Obuv.Store.suppliers" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_unit_id">
+          <End Role="Principal" Type="Obuv.Store.units" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="unit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_product_stock_product_id">
+          <End Role="Principal" Type="Obuv.Store.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Dependent" Type="Obuv.Store.product_stock" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_pickup_point_id">
+          <End Role="Principal" Type="Obuv.Store.pickup_points" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="pickup_point_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_customer_id">
+          <End Role="Principal" Type="Obuv.Store.users" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="customer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_status_id">
+          <End Role="Principal" Type="Obuv.Store.order_statuses" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_order_id">
+          <End Role="Principal" Type="Obuv.Store.orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Dependent" Type="Obuv.Store.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_product_id">
+          <End Role="Principal" Type="Obuv.Store.products" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Store.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ObuvStoreContainer">
+          <EntitySet Name="roles" EntityType="Obuv.Store.roles" Schema="dbo" />
+          <EntitySet Name="users" EntityType="Obuv.Store.users" Schema="dbo" />
+          <EntitySet Name="suppliers" EntityType="Obuv.Store.suppliers" Schema="dbo" />
+          <EntitySet Name="manufacturers" EntityType="Obuv.Store.manufacturers" Schema="dbo" />
+          <EntitySet Name="categories" EntityType="Obuv.Store.categories" Schema="dbo" />
+          <EntitySet Name="units" EntityType="Obuv.Store.units" Schema="dbo" />
+          <EntitySet Name="products" EntityType="Obuv.Store.products" Schema="dbo" />
+          <EntitySet Name="product_stock" EntityType="Obuv.Store.product_stock" Schema="dbo" />
+          <EntitySet Name="pickup_points" EntityType="Obuv.Store.pickup_points" Schema="dbo" />
+          <EntitySet Name="order_statuses" EntityType="Obuv.Store.order_statuses" Schema="dbo" />
+          <EntitySet Name="orders" EntityType="Obuv.Store.orders" Schema="dbo" />
+          <EntitySet Name="order_items" EntityType="Obuv.Store.order_items" Schema="dbo" />
+          <AssociationSet Name="FK_users_role_id" Association="Obuv.Store.FK_users_role_id">
+            <End Role="Principal" EntitySet="roles" />
+            <End Role="Dependent" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_category_id" Association="Obuv.Store.FK_products_category_id">
+            <End Role="Principal" EntitySet="categories" />
+            <End Role="Dependent" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_manufacturer_id" Association="Obuv.Store.FK_products_manufacturer_id">
+            <End Role="Principal" EntitySet="manufacturers" />
+            <End Role="Dependent" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_supplier_id" Association="Obuv.Store.FK_products_supplier_id">
+            <End Role="Principal" EntitySet="suppliers" />
+            <End Role="Dependent" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_unit_id" Association="Obuv.Store.FK_products_unit_id">
+            <End Role="Principal" EntitySet="units" />
+            <End Role="Dependent" EntitySet="products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_product_stock_product_id" Association="Obuv.Store.FK_product_stock_product_id">
+            <End Role="Principal" EntitySet="products" />
+            <End Role="Dependent" EntitySet="product_stock" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_pickup_point_id" Association="Obuv.Store.FK_orders_pickup_point_id">
+            <End Role="Principal" EntitySet="pickup_points" />
+            <End Role="Dependent" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_customer_id" Association="Obuv.Store.FK_orders_customer_id">
+            <End Role="Principal" EntitySet="users" />
+            <End Role="Dependent" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_status_id" Association="Obuv.Store.FK_orders_status_id">
+            <End Role="Principal" EntitySet="order_statuses" />
+            <End Role="Dependent" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_order_id" Association="Obuv.Store.FK_order_items_order_id">
+            <End Role="Principal" EntitySet="orders" />
+            <End Role="Dependent" EntitySet="order_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_product_id" Association="Obuv.Store.FK_order_items_product_id">
+            <End Role="Principal" EntitySet="products" />
+            <End Role="Dependent" EntitySet="order_items" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" Namespace="Obuv.Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="role_id" Type="Int32" Nullable="false" />
+          <Property Name="full_name" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="login" Type="String" Nullable="false" MaxLength="320" FixedLength="false" Unicode="true" />
+          <Property Name="password_salt" Type="String" Nullable="false" MaxLength="32" FixedLength="true" Unicode="false" />
+          <Property Name="password_hash" Type="String" Nullable="false" MaxLength="64" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Manufacturer">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="article" Type="String" Nullable="false" MaxLength="60" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="180" FixedLength="false" Unicode="true" />
+          <Property Name="category_id" Type="Int32" Nullable="false" />
+          <Property Name="manufacturer_id" Type="Int32" Nullable="false" />
+          <Property Name="supplier_id" Type="Int32" Nullable="false" />
+          <Property Name="unit_id" Type="Int32" Nullable="false" />
+          <Property Name="price_kopecks" Type="Int64" Nullable="false" />
+          <Property Name="discount" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="photo_path" Type="String" Nullable="true" MaxLength="400" FixedLength="false" Unicode="true" />
+          <Property Name="size_min" Type="Int32" Nullable="false" />
+          <Property Name="size_max" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StockItem">
+          <Key>
+            <PropertyRef Name="product_id" />
+            <PropertyRef Name="shoe_size" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="shoe_size" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PickupPoint">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="address" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="OrderStatus">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="ordered_on" Type="DateTime" Nullable="true" />
+          <Property Name="delivery_on" Type="DateTime" Nullable="false" />
+          <Property Name="pickup_point_id" Type="Int32" Nullable="false" />
+          <Property Name="customer_id" Type="Int32" Nullable="false" />
+          <Property Name="pickup_code" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="status_id" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrderItem">
+          <Key>
+            <PropertyRef Name="order_id" />
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_users_role_id">
+          <End Role="Principal" Type="Obuv.Model.Role" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_category_id">
+          <End Role="Principal" Type="Obuv.Model.Category" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_manufacturer_id">
+          <End Role="Principal" Type="Obuv.Model.Manufacturer" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="manufacturer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_supplier_id">
+          <End Role="Principal" Type="Obuv.Model.Supplier" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="supplier_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_unit_id">
+          <End Role="Principal" Type="Obuv.Model.Unit" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="unit_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_product_stock_product_id">
+          <End Role="Principal" Type="Obuv.Model.Product" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Dependent" Type="Obuv.Model.StockItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_pickup_point_id">
+          <End Role="Principal" Type="Obuv.Model.PickupPoint" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="pickup_point_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_customer_id">
+          <End Role="Principal" Type="Obuv.Model.User" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="customer_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_status_id">
+          <End Role="Principal" Type="Obuv.Model.OrderStatus" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_order_id">
+          <End Role="Principal" Type="Obuv.Model.Order" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Dependent" Type="Obuv.Model.OrderItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_items_product_id">
+          <End Role="Principal" Type="Obuv.Model.Product" Multiplicity="1" />
+          <End Role="Dependent" Type="Obuv.Model.OrderItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Principal">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Dependent">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ObuvEntities" annotation:LazyLoadingEnabled="false">
+          <EntitySet Name="Roles" EntityType="Obuv.Model.Role" />
+          <EntitySet Name="Users" EntityType="Obuv.Model.User" />
+          <EntitySet Name="Suppliers" EntityType="Obuv.Model.Supplier" />
+          <EntitySet Name="Manufacturers" EntityType="Obuv.Model.Manufacturer" />
+          <EntitySet Name="Categories" EntityType="Obuv.Model.Category" />
+          <EntitySet Name="Units" EntityType="Obuv.Model.Unit" />
+          <EntitySet Name="Products" EntityType="Obuv.Model.Product" />
+          <EntitySet Name="ProductStock" EntityType="Obuv.Model.StockItem" />
+          <EntitySet Name="PickupPoints" EntityType="Obuv.Model.PickupPoint" />
+          <EntitySet Name="OrderStatuses" EntityType="Obuv.Model.OrderStatus" />
+          <EntitySet Name="Orders" EntityType="Obuv.Model.Order" />
+          <EntitySet Name="OrderItems" EntityType="Obuv.Model.OrderItem" />
+          <AssociationSet Name="FK_users_role_id" Association="Obuv.Model.FK_users_role_id">
+            <End Role="Principal" EntitySet="Roles" />
+            <End Role="Dependent" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_category_id" Association="Obuv.Model.FK_products_category_id">
+            <End Role="Principal" EntitySet="Categories" />
+            <End Role="Dependent" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_manufacturer_id" Association="Obuv.Model.FK_products_manufacturer_id">
+            <End Role="Principal" EntitySet="Manufacturers" />
+            <End Role="Dependent" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_supplier_id" Association="Obuv.Model.FK_products_supplier_id">
+            <End Role="Principal" EntitySet="Suppliers" />
+            <End Role="Dependent" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_unit_id" Association="Obuv.Model.FK_products_unit_id">
+            <End Role="Principal" EntitySet="Units" />
+            <End Role="Dependent" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_product_stock_product_id" Association="Obuv.Model.FK_product_stock_product_id">
+            <End Role="Principal" EntitySet="Products" />
+            <End Role="Dependent" EntitySet="ProductStock" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_pickup_point_id" Association="Obuv.Model.FK_orders_pickup_point_id">
+            <End Role="Principal" EntitySet="PickupPoints" />
+            <End Role="Dependent" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_customer_id" Association="Obuv.Model.FK_orders_customer_id">
+            <End Role="Principal" EntitySet="Users" />
+            <End Role="Dependent" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_status_id" Association="Obuv.Model.FK_orders_status_id">
+            <End Role="Principal" EntitySet="OrderStatuses" />
+            <End Role="Dependent" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_order_id" Association="Obuv.Model.FK_order_items_order_id">
+            <End Role="Principal" EntitySet="Orders" />
+            <End Role="Dependent" EntitySet="OrderItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_items_product_id" Association="Obuv.Model.FK_order_items_product_id">
+            <End Role="Principal" EntitySet="Products" />
+            <End Role="Dependent" EntitySet="OrderItems" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+        <EntityContainerMapping StorageEntityContainer="ObuvStoreContainer" CdmEntityContainer="ObuvEntities">
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="Obuv.Model.Role">
+              <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="Obuv.Model.User">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password_salt" ColumnName="password_salt" />
+                <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers">
+            <EntityTypeMapping TypeName="Obuv.Model.Supplier">
+              <MappingFragment StoreEntitySet="suppliers">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturers">
+            <EntityTypeMapping TypeName="Obuv.Model.Manufacturer">
+              <MappingFragment StoreEntitySet="manufacturers">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="Obuv.Model.Category">
+              <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units">
+            <EntityTypeMapping TypeName="Obuv.Model.Unit">
+              <MappingFragment StoreEntitySet="units">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="Obuv.Model.Product">
+              <MappingFragment StoreEntitySet="products">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="manufacturer_id" ColumnName="manufacturer_id" />
+                <ScalarProperty Name="supplier_id" ColumnName="supplier_id" />
+                <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+                <ScalarProperty Name="price_kopecks" ColumnName="price_kopecks" />
+                <ScalarProperty Name="discount" ColumnName="discount" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="photo_path" ColumnName="photo_path" />
+                <ScalarProperty Name="size_min" ColumnName="size_min" />
+                <ScalarProperty Name="size_max" ColumnName="size_max" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductStock">
+            <EntityTypeMapping TypeName="Obuv.Model.StockItem">
+              <MappingFragment StoreEntitySet="product_stock">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="shoe_size" ColumnName="shoe_size" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PickupPoints">
+            <EntityTypeMapping TypeName="Obuv.Model.PickupPoint">
+              <MappingFragment StoreEntitySet="pickup_points">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="address" ColumnName="address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderStatuses">
+            <EntityTypeMapping TypeName="Obuv.Model.OrderStatus">
+              <MappingFragment StoreEntitySet="order_statuses">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders">
+            <EntityTypeMapping TypeName="Obuv.Model.Order">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="ordered_on" ColumnName="ordered_on" />
+                <ScalarProperty Name="delivery_on" ColumnName="delivery_on" />
+                <ScalarProperty Name="pickup_point_id" ColumnName="pickup_point_id" />
+                <ScalarProperty Name="customer_id" ColumnName="customer_id" />
+                <ScalarProperty Name="pickup_code" ColumnName="pickup_code" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderItems">
+            <EntityTypeMapping TypeName="Obuv.Model.OrderItem">
+              <MappingFragment StoreEntitySet="order_items">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+    <edmx:Diagrams>
+      <edmx:Diagram DiagramId="bae7c98321ed4c2b9ee247a9cb3edc18" Name="Obuv">
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Role" Width="2.25" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.User" Width="2.25" PointX="3.95" PointY="0.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.PickupPoint" Width="2.25" PointX="7.15" PointY="0.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.OrderStatus" Width="2.25" PointX="10.350000000000001" PointY="0.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Unit" Width="2.25" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Order" Width="2.25" PointX="3.95" PointY="3.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.OrderItem" Width="2.25" PointX="7.15" PointY="3.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Supplier" Width="2.25" PointX="10.350000000000001" PointY="3.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Category" Width="2.25" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Product" Width="2.25" PointX="3.95" PointY="6.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.StockItem" Width="2.25" PointX="7.15" PointY="6.75" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="Obuv.Model.Manufacturer" Width="2.25" PointX="10.350000000000001" PointY="6.75" IsExpanded="true" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_users_role_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_products_category_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_products_manufacturer_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_products_supplier_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_products_unit_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_product_stock_product_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_orders_pickup_point_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_orders_customer_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_orders_status_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_order_items_order_id" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="Obuv.Model.FK_order_items_product_id" ManuallyRouted="false" />
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
